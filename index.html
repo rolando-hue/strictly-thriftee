@@ -107,7 +107,7 @@
         "name": "How fast does Strictly Thriftee ship?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We pride ourselves on lightning-fast dispatch: all orders ship within 24 hours (next business day) with tracking provided immediately."
+          "text": "We pride ourselves on lightning-fast dispatch: most orders ship within 24 hours (next business day) with tracking provided immediately."
         }
       },
       {
@@ -1394,57 +1394,153 @@
 
     /* Curated Brands & Sourcing SEO Section */
     .seo-brands-section {
-      margin: 40px auto 32px;
-      text-align: center;
-      padding: 0 10px;
+      max-width: 920px;
+      margin: 18px auto 0;
+      text-align: left;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
     }
-    .section-subtext {
+    .brands-bar-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brands-bar-title {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brands-bar-title .eyebrow {
+      font-size: 11px;
+    }
+    .brands-bar-title h2 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      margin: 0;
+    }
+    .brands-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brands-clear-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--orange);
+      background: rgba(255, 105, 8, 0.14);
+      color: var(--cream);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s, color .15s;
+    }
+    .brands-clear-btn.visible {
+      display: inline-flex;
+    }
+    .brands-clear-btn:hover {
+      background: var(--orange);
+      color: #000;
+    }
+    .brands-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #000;
       color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 620px;
-      margin: 0 auto 20px;
-      line-height: 1.5;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color .15s, color .15s;
+    }
+    .brands-toggle-btn:hover {
+      border-color: var(--orange);
+      color: var(--cream);
     }
     .brand-pills-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      max-width: 860px;
-      margin: 0 auto;
+      gap: 7px;
+      justify-content: flex-start;
     }
     .brand-pill {
-      background: var(--card-bg);
+      background: #000;
       border: 1px solid var(--border);
       color: var(--cream);
-      padding: 8px 16px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: border-color .15s, background .15s, color .15s, transform .15s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .brand-pill:hover, .brand-pill.active {
+    .brand-pill.is-extra {
+      display: none;
+    }
+    .brand-pills-wrap.is-expanded .brand-pill.is-extra {
+      display: inline-flex;
+    }
+    .brand-pill:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-1px);
+    }
+    .brand-pill.active {
       background: var(--orange);
       color: #000;
       border-color: var(--orange);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(255, 105, 8, 0.25);
     }
     .brand-pill .brand-count {
-      background: rgba(255, 255, 255, 0.12);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 500;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
     }
-    .brand-pill:hover .brand-count, .brand-pill.active .brand-count {
-      background: rgba(0, 0, 0, 0.2);
+    .brand-pill:hover .brand-count {
+      color: var(--orange);
+    }
+    .brand-pill.active .brand-count {
+      color: rgba(0, 0, 0, 0.72);
+    }
+    @media (max-width: 680px) {
+      .seo-brands-section {
+        margin-top: 14px;
+        padding: 12px;
+      }
+      .brands-bar-header {
+        margin-bottom: 10px;
+      }
+      .brand-pills-wrap:not(.is-expanded) {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .brand-pills-wrap:not(.is-expanded)::-webkit-scrollbar {
+        display: none;
+      }
     }
 
     /* FAQ Section */
@@ -1610,9 +1706,16 @@
 
     <!-- Curated Brands & Sourcing SEO Section -->
     <section class="seo-brands-section" aria-labelledby="brands-title">
-      <div class="eyebrow">Curated Labels</div>
-      <h2 id="brands-title">Shop by Trending Brands &amp; Vintage Labels</h2>
-      <p class="section-subtext">Click any brand to filter current live drops. Hand-inspected preloved style, designer bargains, and everyday streetwear.</p>
+      <div class="brands-bar-header">
+        <div class="brands-bar-title">
+          <span class="eyebrow">Curated Labels</span>
+          <h2 id="brands-title">Shop by Brand</h2>
+        </div>
+        <div class="brands-bar-actions">
+          <button type="button" class="brands-clear-btn" id="brands-clear-btn">✕ Clear</button>
+          <button type="button" class="brands-toggle-btn" id="brands-toggle-btn" aria-expanded="false">All Labels ▾</button>
+        </div>
+      </div>
       <div class="brand-pills-wrap" id="seo-brand-cloud">
         <!-- Dynamically rendered and SEO crawlable brand pills -->
       </div>
@@ -1684,7 +1787,7 @@
         <details class="faq-item">
           <summary>How fast does Strictly Thriftee ship?</summary>
           <div class="faq-answer">
-            <p>We pride ourselves on lightning-fast dispatch: all orders ship within 24 hours (next business day) with tracking provided immediately upon dispatch.</p>
+            <p>We pride ourselves on lightning-fast dispatch: most orders ship within 24 hours (next business day) with tracking provided immediately upon dispatch.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -1786,6 +1889,8 @@
     let currentCategory = 'all';
     let searchQuery = '';
     let currentSort = 'featured';
+    let brandsExpanded = false;
+    const FEATURED_BRAND_LIMIT = 14;
 
     async function loadInventory() {
       try {
@@ -1811,6 +1916,8 @@
 
     function renderBrandPills() {
       const container = document.getElementById('seo-brand-cloud');
+      const toggleBtn = document.getElementById('brands-toggle-btn');
+      const clearBtn = document.getElementById('brands-clear-btn');
       if (!container) return;
 
       const brandCounts = {};
@@ -1831,15 +1938,36 @@
       const sortedBrands = Object.keys(brandCounts)
         .sort((a, b) => (priorityBrands[b] || 0) - (priorityBrands[a] || 0) || brandCounts[b] - brandCounts[a] || a.localeCompare(b));
 
-      container.innerHTML = sortedBrands.map(b => {
-        const isActive = searchQuery.toLowerCase().trim() === b.toLowerCase();
+      const normalizedSearch = searchQuery.toLowerCase().trim();
+      const hasActiveBrand = sortedBrands.some(b => b.toLowerCase() === normalizedSearch);
+
+      container.classList.toggle('is-expanded', brandsExpanded);
+      container.innerHTML = sortedBrands.map((b, idx) => {
+        const isActive = normalizedSearch === b.toLowerCase();
+        const isExtra = idx >= FEATURED_BRAND_LIMIT && !isActive;
         return `
-          <button type="button" class="brand-pill ${isActive ? 'active' : ''}" data-brand="${b}">
+          <button type="button" class="brand-pill ${isActive ? 'active' : ''} ${isExtra ? 'is-extra' : ''}" data-brand="${b}">
             <span>${b}</span>
             <span class="brand-count">${brandCounts[b]}</span>
           </button>
         `;
       }).join('');
+
+      if (clearBtn) {
+        clearBtn.classList.toggle('visible', hasActiveBrand);
+      }
+
+      if (toggleBtn) {
+        if (sortedBrands.length <= FEATURED_BRAND_LIMIT) {
+          toggleBtn.style.display = 'none';
+        } else {
+          toggleBtn.style.display = 'inline-flex';
+          toggleBtn.setAttribute('aria-expanded', String(brandsExpanded));
+          toggleBtn.textContent = brandsExpanded
+            ? 'Show Fewer ▴'
+            : `All Labels (${sortedBrands.length}) ▾`;
+        }
+      }
 
       container.querySelectorAll('.brand-pill').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1859,6 +1987,19 @@
         });
       });
     }
+
+    document.getElementById('brands-toggle-btn')?.addEventListener('click', () => {
+      brandsExpanded = !brandsExpanded;
+      renderBrandPills();
+    });
+
+    document.getElementById('brands-clear-btn')?.addEventListener('click', () => {
+      searchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.value = '';
+      renderInventory();
+      renderBrandPills();
+    });
 
     function injectProductSchema(items, shop = {}) {
       if (!items || items.length === 0) return;
