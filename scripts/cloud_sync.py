@@ -52,8 +52,17 @@ def fetch_rendered_depop_html() -> str:
         gateway_url,
         headers={"User-Agent": "StrictlyThriftee-CloudSync/1.0"}
     )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    import time
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except Exception as exc:
+            print(f"[Cloud Sync] Gateway fetch attempt {attempt + 1} failed: {exc}")
+            if attempt == 0:
+                time.sleep(3)
+    print("[Cloud Sync] Warning: Gateway unavailable after retries; preserving existing inventory.")
+    return ""
 
 
 def clean_title_from_slug(slug: str) -> str:

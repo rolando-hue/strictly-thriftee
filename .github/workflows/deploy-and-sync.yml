@@ -37,6 +37,7 @@ jobs:
           python-version: '3.11'
 
       - name: Run Depop Inventory Sync
+        continue-on-error: true
         env:
           SCRAPER_API_KEY: ${{ secrets.SCRAPER_API_KEY }}
           ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
