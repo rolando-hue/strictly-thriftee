@@ -4,8 +4,8 @@ on:
   push:
     branches: [ main ]
   schedule:
-    # Runs every 6 hours to sync new drops & sold items from Depop
-    - cron: '0 */6 * * *'
+    # Runs twice daily (9:00 AM & 9:00 PM EST) to stay comfortably within ScraperAPI's Free plan
+    - cron: '0 2,14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,7 @@ jobs:
           python-version: '3.11'
 
       - name: Run Depop Inventory Sync
+        if: github.event_name != 'push'
         continue-on-error: true
         env:
           SCRAPER_API_KEY: ${{ secrets.SCRAPER_API_KEY }}
@@ -50,6 +51,7 @@ jobs:
           fi
 
       - name: Commit Updated Inventory (if changed)
+        if: github.event_name != 'push'
         run: |
           git config user.name "Strictly Thriftee Bot"
           git config user.email "bot@strictlythriftee.com"
