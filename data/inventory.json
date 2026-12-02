@@ -8,15 +8,36 @@
     "rating": 5,
     "reviewCount": 12,
     "soldCount": 54,
-    "activeCount": 116,
-    "totalCount": 170,
+    "activeCount": 117,
+    "totalCount": 171,
     "followers": 44,
     "following": 80,
     "status": "Active today \u00b7 Fast Shipping",
     "bio": "Good style deserves a second life \u267b\ufe0f Curated finds, everyday staples & standout pieces. Never retail, always a sale!",
-    "lastSyncedAt": "2026-12-01T00:58:50.776560+00:00"
+    "lastSyncedAt": "2026-12-02T04:11:04.906868+00:00"
   },
   "items": [
+    {
+      "id": "e1ee",
+      "slug": "skrictly_thriftee-vintage-michael-kors-astor-black-e1ee",
+      "title": "Vintage Michael Kors Astor Black",
+      "brand": "Michael Kors",
+      "price": null,
+      "originalPrice": null,
+      "currency": "USD",
+      "size": "Regular",
+      "condition": "Pre-owned",
+      "category": "preloved-clothing",
+      "categoryLabel": "Preloved Clothing",
+      "sold": false,
+      "url": "https://www.depop.com/products/skrictly_thriftee-vintage-michael-kors-astor-black-e1ee/",
+      "image": "https://media-photos.depop.com/b1/312246951/5371878318_c47b4faae3ee402fb7de9c93da6790fb/P0.jpg",
+      "images": [
+        "https://media-photos.depop.com/b1/312246951/5371878318_c47b4faae3ee402fb7de9c93da6790fb/P0.jpg"
+      ],
+      "thumbnail": "https://media-photos.depop.com/b1/312246951/5371878318_c47b4faae3ee402fb7de9c93da6790fb/P0.jpg",
+      "description": "Vintage Michael Kors Astor Black. Sourced by Strictly Thriftee. Available on Depop with Buyer Protection."
+    },
     {
       "id": "a9f7",
       "slug": "strictle_thriftee-kenneth-cole-reaction-back-the-a9f7",
