@@ -8,35 +8,35 @@
     "rating": 5,
     "reviewCount": 12,
     "soldCount": 54,
-    "activeCount": 117,
-    "totalCount": 171,
+    "activeCount": 118,
+    "totalCount": 172,
     "followers": 44,
     "following": 80,
     "status": "Active today \u00b7 Fast Shipping",
     "bio": "Good style deserves a second life \u267b\ufe0f Curated finds, everyday staples & standout pieces. Never retail, always a sale!",
-    "lastSyncedAt": "2026-12-04T03:36:45.005106+00:00"
+    "lastSyncedAt": "2026-12-06T02:48:43.895440+00:00"
   },
   "items": [
     {
-      "id": "e1ee",
-      "slug": "skrictly_thriftee-vintage-michael-kors-astor-black-e1ee",
-      "title": "Vintage Michael Kors Astor Black",
-      "brand": "Michael Kors",
+      "id": "ff50",
+      "slug": "strictly_thriftez-coach-hudson-colorblock-pebbled-leather-ff50",
+      "title": "Coach Hudson Colorblock Pebbled Leather",
+      "brand": "Coach",
       "price": null,
       "originalPrice": null,
       "currency": "USD",
       "size": "Regular",
       "condition": "Pre-owned",
-      "category": "preloved-clothing",
-      "categoryLabel": "Preloved Clothing",
+      "category": "designer-finds",
+      "categoryLabel": "Designer Finds",
       "sold": false,
-      "url": "https://www.depop.com/products/skrictly_thriftee-vintage-michael-kors-astor-black-e1ee/",
-      "image": "https://media-photos.depop.com/b1/312246951/5371878318_c47b4faae3ee402fb7de9c93da6790fb/P0.jpg",
+      "url": "https://www.depop.com/products/strictly_thriftez-coach-hudson-colorblock-pebbled-leather-ff50/",
+      "image": "https://media-photos.depop.com/b1/312246951/5398819552_a8416400588b462486958d8d876acbf2/P0.jpg",
       "images": [
-        "https://media-photos.depop.com/b1/312246951/5371878318_c47b4faae3ee402fb7de9c93da6790fb/P0.jpg"
+        "https://media-photos.depop.com/b1/312246951/5398819552_a8416400588b462486958d8d876acbf2/P0.jpg"
       ],
-      "thumbnail": "https://media-photos.depop.com/b1/312246951/5371878318_c47b4faae3ee402fb7de9c93da6790fb/P0.jpg",
-      "description": "Vintage Michael Kors Astor Black. Sourced by Strictly Thriftee. Available on Depop with Buyer Protection."
+      "thumbnail": "https://media-photos.depop.com/b1/312246951/5398819552_a8416400588b462486958d8d876acbf2/P0.jpg",
+      "description": "Coach Hudson Colorblock Pebbled Leather. Sourced by Strictly Thriftee. Available on Depop with Buyer Protection."
     },
     {
       "id": "a9f7",
@@ -676,6 +676,27 @@
       ],
       "thumbnail": "https://media-photos.depop.com/b1/312246951/5274009475_c6147d6b8bc14e7894c4e13babb5b407/P0.jpg",
       "description": "Bright Orange H&M Shorts With. Sourced by Strictly Thriftee. Available on Depop with Buyer Protection."
+    },
+    {
+      "id": "e1ee",
+      "slug": "skrictly_thriftee-vintage-michael-kors-astor-black-e1ee",
+      "title": "Vintage Michael Kors Astor Black",
+      "brand": "Michael Kors",
+      "price": null,
+      "originalPrice": null,
+      "currency": "USD",
+      "size": "Regular",
+      "condition": "Pre-owned",
+      "category": "preloved-clothing",
+      "categoryLabel": "Preloved Clothing",
+      "sold": false,
+      "url": "https://www.depop.com/products/skrictly_thriftee-vintage-michael-kors-astor-black-e1ee/",
+      "image": "https://media-photos.depop.com/b1/312246951/5371878318_c47b4faae3ee402fb7de9c93da6790fb/P0.jpg",
+      "images": [
+        "https://media-photos.depop.com/b1/312246951/5371878318_c47b4faae3ee402fb7de9c93da6790fb/P0.jpg"
+      ],
+      "thumbnail": "https://media-photos.depop.com/b1/312246951/5371878318_c47b4faae3ee402fb7de9c93da6790fb/P0.jpg",
+      "description": "Vintage Michael Kors Astor Black. Sourced by Strictly Thriftee. Available on Depop with Buyer Protection."
     },
     {
       "id": "3aab",
