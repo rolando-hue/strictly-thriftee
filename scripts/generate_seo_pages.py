@@ -932,7 +932,35 @@ def main():
             f.write(build_category_page(cat_slug, active_by_cat[cat_slug], shop))
         category_urls.append(f"{BASE_URL}/category/{cat_slug}/")
 
-    # 3. Generate custom 404.html
+    # 3. Generate clean redirect stubs for legacy root-level category URLs (fixes Search Console 404s)
+    legacy_redirects = {
+        "designer-finds": "/category/designer-finds/",
+        "mens-like-new-clothing": "/category/mens-like-new/",
+        "preloved-clothing": "/category/preloved-clothing/",
+        "bags-accessories": "/category/bags-accessories/",
+    }
+    for legacy_path, target_path in legacy_redirects.items():
+        legacy_dir = os.path.join(REPO_DIR, legacy_path)
+        os.makedirs(legacy_dir, exist_ok=True)
+        target_abs = f"{BASE_URL}{target_path}"
+        redirect_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting to {esc(target_abs)}</title>
+  <link rel="canonical" href="{esc(target_abs)}">
+  <meta http-equiv="refresh" content="0; url={esc(target_path)}">
+  <script>window.location.replace({json.dumps(target_path)});</script>
+</head>
+<body style="background:#000;color:#fff0c7;font-family:sans-serif;text-align:center;padding:48px;">
+  <p>Redirecting to <a href="{esc(target_path)}" style="color:#ff6908;">{esc(target_abs)}</a>&hellip;</p>
+</body>
+</html>
+"""
+        with open(os.path.join(legacy_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(redirect_html)
+
+    # 4. Generate custom 404.html
     active_count = sum(1 for i in items if not i.get("sold"))
     with open(NOT_FOUND_FILE, "w", encoding="utf-8") as f:
         f.write(build_404_page(active_count))
