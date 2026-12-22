@@ -50,6 +50,26 @@ jobs:
             node scripts/sync-depop.mjs
           fi
 
+      - name: Check Scheduled Holiday Logo Revert (Dec 29)
+        if: github.event_name != 'push'
+        run: |
+          python3 - <<'PY'
+          import datetime, re
+          today = datetime.datetime.now(datetime.timezone.utc).date()
+          if datetime.date(2026, 12, 29) <= today < datetime.date(2027, 11, 1):
+              with open("index.html", "r", encoding="utf-8") as f:
+                  html = f.read()
+              updated = re.sub(
+                  r'src="./assets/strictly-thriftee-christmas[^"]*" width="[0-9]*" height="[0-9]*"',
+                  'src="./assets/strictly-thriftee-logo.png" width="1536" height="1024"',
+                  html,
+              )
+              if updated != html:
+                  with open("index.html", "w", encoding="utf-8") as f:
+                      f.write(updated)
+                  print("Reverted Christmas logo to original primary logo (assets/strictly-thriftee-logo.png).")
+          PY
+
       - name: Generate Static SEO Item, Category & Sitemap Pages
         run: python3 scripts/generate_seo_pages.py
 
