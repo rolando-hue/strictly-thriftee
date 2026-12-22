@@ -123,7 +123,7 @@
         "name": "How often are new thrift drops added?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We drop new thrifted gems almost daily! Our website syncs twice a day with our live Depop inventory so you can always catch the latest drops before they sell out."
+          "text": "We drop new thrifted gems almost daily! Our website syncs daily with our live Depop inventory so you can always catch the latest drops before they sell out."
         }
       }
     ]
@@ -1034,6 +1034,33 @@
     .footer-contact-btn:hover .retro-arrow {
       color: #000;
     }
+    .footer-cat-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      margin: 12px 0 6px;
+      font-size: 12px;
+    }
+    .footer-cat-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .footer-cat-links a:hover {
+      color: var(--orange);
+    }
+    .modal-permalink {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .modal-permalink:hover {
+      color: var(--orange);
+    }
 
     /* Floating Back-to-Top Button */
     .back-to-top-btn {
@@ -1799,7 +1826,7 @@
         <details class="faq-item">
           <summary>How often are new thrift drops added?</summary>
           <div class="faq-answer">
-            <p>We drop new thrifted gems almost daily! Our website syncs twice a day with our live Depop inventory so you can always catch the latest drops before they sell out.</p>
+            <p>We drop new thrifted gems almost daily! Our website syncs daily with our live Depop inventory so you can always catch the latest drops before they sell out.</p>
           </div>
         </details>
       </div>
@@ -1862,6 +1889,7 @@
             Buy on Depop
             <svg class="retro-arrow" viewBox="0 0 100 70" aria-hidden="true"><use href="#retro-arrow-path"></use></svg>
           </a>
+          <a class="modal-permalink" id="modal-item-page-link" href="#">View Full Item Page &rarr;</a>
         </div>
       </div>
     </div>
@@ -1872,6 +1900,12 @@
       Contact Us
       <svg class="retro-arrow" viewBox="0 0 100 70" aria-hidden="true"><use href="#retro-arrow-path"></use></svg>
     </a>
+    <nav class="footer-cat-links" aria-label="Browse categories">
+      <a href="/category/preloved-clothing/">Preloved Clothing</a>
+      <a href="/category/designer-finds/">Designer Finds</a>
+      <a href="/category/mens-like-new/">Men’s Like-New</a>
+      <a href="/category/bags-accessories/">Bags &amp; Accessories</a>
+    </nav>
     <div class="footer-brand">
       <span>STRICTLY THRIFTEE</span> &nbsp;·&nbsp; <span>NEVER RETAIL, ALWAYS A SALE!</span>
     </div>
@@ -2296,6 +2330,16 @@
       const buyBtn = document.getElementById('modal-buy-link');
       buyBtn.href = item.url;
       buyBtn.innerHTML = `${item.sold ? 'View Sold Listing on Depop' : 'Buy Now'} <svg class="price-tag-icon modal-buy-tag-icon" viewBox="0 0 100 120" aria-hidden="true"><use href="#retro-price-tag-star"></use></svg>`;
+
+      const itemPageLink = document.getElementById('modal-item-page-link');
+      if (itemPageLink) {
+        const rawParts = (item.slug || item.id || '').replace(/^\/+|\/+$/g, '').split('-');
+        let cleanSlug = (rawParts.length > 2 ? rawParts.slice(1).join('-') : (item.slug || item.id || '')).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+        if (item.id && !cleanSlug.endsWith(item.id.toLowerCase())) {
+          cleanSlug = `${cleanSlug}-${item.id.toLowerCase()}`;
+        }
+        itemPageLink.href = `/item/${cleanSlug}/`;
+      }
 
       document.getElementById('item-modal').classList.add('open');
     }

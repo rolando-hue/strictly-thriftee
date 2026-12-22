@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Page Not Found | Strictly Thriftee</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <style>
+    :root {
+      color-scheme: dark;
+      --cream: #fff0c7;
+      --orange: #ff6908;
+      --muted: #b9b8ad;
+      --card-bg: #07140c;
+      --border: #254133;
+      --green-dark: #00351c;
+      --green-live: #2fe67b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #000;
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: #040b07;
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 14px;
+      color: var(--cream);
+    }
+    .brand-link span.accent { color: var(--orange); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      border-color: var(--orange);
+      background: var(--orange);
+      color: #000;
+    }
+    main {
+      width: min(100% - 32px, 960px);
+      margin: 0 auto;
+      padding: 24px 0 48px;
+      flex: 1;
+    }
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .breadcrumbs a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .breadcrumbs a:hover { color: var(--orange); }
+    .eyebrow {
+      color: var(--orange);
+      font-size: 11.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .item-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .gallery-main {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #0d1510;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .sold-ribbon {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(0, 0, 0, 0.84);
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .thumbs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .thumb-btn {
+      width: 62px;
+      height: 62px;
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #0d1510;
+      cursor: pointer;
+      transition: border-color .15s;
+    }
+    .thumb-btn.active, .thumb-btn:hover { border-color: var(--orange); }
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .item-details h1 {
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.2;
+      margin: 4px 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .price-current {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--cream);
+    }
+    .price-orig {
+      font-size: 16px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .deal-pill {
+      background: var(--orange);
+      color: #000;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .spec-box {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .spec-box span {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .spec-box strong {
+      font-size: 13.5px;
+      color: var(--cream);
+    }
+    .item-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 22px;
+    }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: var(--orange);
+      border: 1px solid var(--orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .btn-primary:hover {
+      background: var(--cream);
+      border-color: var(--cream);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #000;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+    .trust-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-heading {
+      margin: 38px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -.02em;
+    }
+    .section-heading a {
+      font-size: 13px;
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color .18s, transform .18s;
+    }
+    .card:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #0d1510;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--cream);
+      margin: 0;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .card-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--cream);
+    }
+    .card-orig {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+    .card-cta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+    .hero-cat {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .hero-cat h1 {
+      margin: 4px 0 10px;
+      font-size: clamp(24px, 3.5vw, 34px);
+      letter-spacing: -0.02em;
+    }
+    .hero-cat p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a { color: var(--orange); text-decoration: none; }
+    @media (max-width: 760px) {
+      .item-layout { grid-template-columns: 1fr; padding: 14px; gap: 18px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+
+    .not-found-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 24px;
+      text-align: center;
+      max-width: 640px;
+      margin: 40px auto;
+    }
+    .not-found-box h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin: 8px 0 12px;
+    }
+    .not-found-box p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 24px;
+    }
+    .not-found-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="/">STRICTLY <span class="accent">THRIFTEE</span></a>
+      <nav class="nav-links" aria-label="Categories">
+        <a class="nav-pill" href="/">All Drops</a> <a class="nav-pill" href="/category/preloved-clothing/">Preloved Clothing</a> <a class="nav-pill" href="/category/designer-finds/">Designer Finds</a> <a class="nav-pill" href="/category/mens-like-new/">Men’s Like-New Clothing</a> <a class="nav-pill" href="/category/bags-accessories/">Bags &amp; Accessories</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="not-found-box">
+      <div class="eyebrow">404 &middot; This Find Moved On</div>
+      <h1>Looks like that page sold or moved!</h1>
+      <p>Our inventory updates constantly with one-of-one thrifted gems. Browse all 116 live drops currently in stock or jump into a category below.</p>
+      <div class="not-found-actions">
+        <a class="btn-primary" href="/">Shop All 116 Live Drops &rarr;</a>
+        <a class="btn-secondary" href="/category/designer-finds/">Designer Finds</a>
+        <a class="btn-secondary" href="/category/bags-accessories/">Bags &amp; Accessories</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <strong>STRICTLY THRIFTEE</strong> &nbsp;·&nbsp; Never retail, always a sale!
+  </footer>
+</body>
+</html>

@@ -4,8 +4,8 @@ on:
   push:
     branches: [ main ]
   schedule:
-    # Runs twice daily (9:00 AM & 9:00 PM EST) to stay comfortably within ScraperAPI's Free plan
-    - cron: '0 2,14 * * *'
+    # Runs once daily (9:00 AM EST) to stay comfortably under ScraperAPI's Free plan (~300/1000 credits/mo)
+    - cron: '0 14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -50,12 +50,15 @@ jobs:
             node scripts/sync-depop.mjs
           fi
 
+      - name: Generate Static SEO Item, Category & Sitemap Pages
+        run: python3 scripts/generate_seo_pages.py
+
       - name: Commit Updated Inventory (if changed)
         if: github.event_name != 'push'
         run: |
           git config user.name "Strictly Thriftee Bot"
           git config user.email "bot@strictlythriftee.com"
-          git add data/inventory.json index.html sitemap.xml
+          git add data/inventory.json index.html sitemap.xml 404.html
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore(sync): automated Depop cloud sync and SEO update [skip ci]" && git push)
 
       - name: Setup Pages
