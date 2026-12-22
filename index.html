@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  <meta name="keywords" content="online thrift store, vintage clothing online, curated thrift shop, vintage streetwear, preloved clothes, designer thrift, men's vintage clothes, second hand designer clothes, 90s vintage clothing, Y2K thrift, sustainable fashion, Depop seller shop, thrifted bags and accessories, affordable second hand clothing, vintage Coach, vintage Michael Kors, vintage Brooks Brothers, vintage Levi's, vintage Polo Ralph Lauren, vintage Supreme, Coach thrift, Michael Kors thrift, Brooks Brothers thrift, Levi's thrift, Polo Ralph Lauren thrift, Supreme thrift">
+  <meta name="keywords" content="online thrift store, vintage clothing online, curated thrift shop, vintage streetwear, preloved clothes, designer thrift, men's vintage clothes, second hand designer clothes, 90s vintage clothing, Y2K thrift, sustainable fashion, Depop seller shop, thrifted bags and accessories, affordable second hand clothing, vintage Coach, vintage Michael Kors, vintage Brooks Brothers, vintage Levi's, vintage Columbia Sportswear, vintage Carhartt, Coach thrift, Michael Kors thrift, Brooks Brothers thrift, Levi's thrift, Columbia Sportswear thrift, Carhartt thrift">
   <meta name="description" content="Shop curated vintage streetwear, second-hand designer fashion, and men's like-new preloved clothing. New thrifted gems dropped almost daily and synced live with Depop. Never retail, always a sale!">
   <title>Strictly Thriftee | Curated Online Thrift Store, Vintage Clothes &amp; Designer Finds</title>
   <link rel="canonical" href="https://strictlythriftee.com/">
@@ -1638,9 +1638,9 @@
     <div class="shop-trust-bar" aria-label="Depop Storefront Live Metrics">
       <span class="sync-pill"><span class="pulse-dot"></span> Depop Live Sync</span>
       <span class="trust-divider">·</span>
-      <span id="reviews-stat"><span class="stars">★★★★★</span> 5.0 (12 Reviews)</span>
+      <span id="reviews-stat"><span class="stars">★★★★★</span> 5.0 (18 Reviews)</span>
       <span class="trust-divider">·</span>
-      <span id="sold-stat">54 Sold</span>
+      <span id="sold-stat">71 Sold</span>
       <span class="trust-divider">·</span>
       <span id="active-stat">116 Active Listings</span>
       <span class="trust-divider">·</span>
@@ -1656,10 +1656,10 @@
         </div>
         <div class="header-filter-actions">
           <button type="button" class="view-all-link active" id="view-all-btn" data-filter-trigger="all">
-            Browse Live Inventory (<span id="count-all">118</span>)
+            Browse Live Inventory (<span id="count-all">116</span>)
           </button>
           <button type="button" class="view-all-link" id="view-sold-btn" data-filter-trigger="sold">
-            Sold Items (<span id="count-sold">54</span>)
+            Sold Items (<span id="count-sold">71</span>)
           </button>
         </div>
       </div>
@@ -1667,7 +1667,7 @@
         <a class="category" href="#live-inventory" data-filter-trigger="preloved-clothing">
           <div class="category-top">
             <span class="number">01</span>
-            <span class="category-count-pill"><span id="count-preloved-clothing">60</span> in stock</span>
+            <span class="category-count-pill"><span id="count-preloved-clothing">49</span> in stock</span>
           </div>
           <h3>Preloved Clothing</h3>
           <p>Second hand clothing with more to give. Explore quality thrifted items for your everyday wardrobe.</p>
@@ -1676,7 +1676,7 @@
         <a class="category" href="#live-inventory" data-filter-trigger="designer-finds">
           <div class="category-top">
             <span class="number">02</span>
-            <span class="category-count-pill"><span id="count-designer-finds">9</span> in stock</span>
+            <span class="category-count-pill"><span id="count-designer-finds">15</span> in stock</span>
           </div>
           <h3>Designer Finds</h3>
           <p>Lightly used designer clothes and second hand style worth a closer look.</p>
@@ -1685,7 +1685,7 @@
         <a class="category" href="#live-inventory" data-filter-trigger="mens-like-new">
           <div class="category-top">
             <span class="number">03</span>
-            <span class="category-count-pill"><span id="count-mens-like-new">15</span> in stock</span>
+            <span class="category-count-pill"><span id="count-mens-like-new">18</span> in stock</span>
           </div>
           <h3>Men’s Like-New Clothing</h3>
           <p>Men’s thrifted clothes in like-new condition. A fresh look with a second chapter.</p>
@@ -1929,10 +1929,12 @@
       });
 
       const priorityBrands = {
-        'Coach': 100, 'Michael Kors': 90, 'Brooks Brothers': 85, "Levi's": 80,
+        'Coach': 100, 'Michael Kors': 95, 'Brooks Brothers': 90, "Levi's": 85,
+        'Columbia Sportswear': 82, 'Carhartt': 80, 'Madewell': 78, 'Wrangler': 76,
         'Polo Ralph Lauren': 75, 'Supreme': 70, 'AllSaints': 65, 'Banana Republic': 60,
-        'Umbro': 55, 'J.Crew': 50, 'UNIQLO': 45, 'Kenneth Cole': 40, 'G-Star RAW': 35,
-        'Southpole': 30, 'Perry Ellis': 25, 'Vineyard Vines': 20
+        'Umbro': 55, 'Zara': 52, 'J.Crew': 50, 'UNIQLO': 45, 'Kenneth Cole': 40,
+        'Express': 38, 'G-Star RAW': 35, 'Southpole': 30, 'Perry Ellis': 25,
+        'Vineyard Vines': 20
       };
 
       const sortedBrands = Object.keys(brandCounts)
@@ -2188,9 +2190,9 @@
       }
 
       if (currentSort === 'price-asc') {
-        filtered.sort((a, b) => a.price - b.price);
+        filtered.sort((a, b) => (typeof a.price === 'number' ? a.price : Infinity) - (typeof b.price === 'number' ? b.price : Infinity));
       } else if (currentSort === 'price-desc') {
-        filtered.sort((a, b) => b.price - a.price);
+        filtered.sort((a, b) => (typeof b.price === 'number' ? b.price : -Infinity) - (typeof a.price === 'number' ? a.price : -Infinity));
       }
 
       if (filtered.length === 0) {
@@ -2199,10 +2201,11 @@
       }
 
       grid.innerHTML = filtered.map(item => {
-        const priceFormatted = '$' + item.price.toFixed(item.price % 1 === 0 ? 0 : 2);
-        const origFormatted = item.originalPrice ? '$' + item.originalPrice.toFixed(0) : '';
-        const hasDeal = item.originalPrice && item.originalPrice > item.price;
-        const shortCondition = item.condition.replace(/\s+condition$/i, '');
+        const hasPrice = typeof item.price === 'number' && !Number.isNaN(item.price);
+        const priceFormatted = hasPrice ? '$' + item.price.toFixed(item.price % 1 === 0 ? 0 : 2) : 'See Depop';
+        const origFormatted = (typeof item.originalPrice === 'number' && !Number.isNaN(item.originalPrice)) ? '$' + item.originalPrice.toFixed(0) : '';
+        const hasDeal = hasPrice && typeof item.originalPrice === 'number' && item.originalPrice > item.price;
+        const shortCondition = (item.condition || 'Pre-owned').replace(/\s+condition$/i, '');
 
         return `
           <article class="product-card ${item.sold ? 'is-sold' : ''}" data-id="${item.id}" tabindex="0" role="button" aria-label="${item.title} - ${priceFormatted}">
@@ -2282,8 +2285,9 @@
       }
       document.getElementById('modal-category').textContent = item.categoryLabel;
       document.getElementById('modal-title').textContent = item.title;
-      document.getElementById('modal-price').textContent = '$' + item.price.toFixed(item.price % 1 === 0 ? 0 : 2);
-      document.getElementById('modal-orig-price').textContent = item.originalPrice ? 'Retail $' + item.originalPrice.toFixed(0) : '';
+      const modalHasPrice = typeof item.price === 'number' && !Number.isNaN(item.price);
+      document.getElementById('modal-price').textContent = modalHasPrice ? '$' + item.price.toFixed(item.price % 1 === 0 ? 0 : 2) : 'See Depop';
+      document.getElementById('modal-orig-price').textContent = (typeof item.originalPrice === 'number' && !Number.isNaN(item.originalPrice)) ? 'Retail $' + item.originalPrice.toFixed(0) : '';
       document.getElementById('modal-size').textContent = item.size;
       document.getElementById('modal-condition').textContent = item.sold ? 'SOLD ON DEPOP' : item.condition;
       document.getElementById('modal-brand').textContent = item.brand;

@@ -275,6 +275,8 @@ def main():
     idx_html = re.sub(r'(<span id="count-designer-finds">)\d+(</span>)', rf'\g<1>{cat_counts["designer-finds"]}\g<2>', idx_html)
     idx_html = re.sub(r'(<span id="count-mens-like-new">)\d+(</span>)', rf'\g<1>{cat_counts["mens-like-new"]}\g<2>', idx_html)
     idx_html = re.sub(r'(<span id="count-bags-accessories">)\d+(</span>)', rf'\g<1>{cat_counts["bags-accessories"]}\g<2>', idx_html)
+    idx_html = re.sub(r'(<span id="sold-stat">)\d+ Sold(</span>)', rf'\g<1>{sold_count} Sold\g<2>', idx_html)
+    idx_html = re.sub(r'(<span id="active-stat">)\d+ Active Listings(</span>)', rf'\g<1>{active_count} Active Listings\g<2>', idx_html)
 
     with open(INDEX_FILE, "w", encoding="utf-8") as f:
         f.write(idx_html)
@@ -301,10 +303,12 @@ def update_seo_metadata(data: dict):
 
     # Priority list for prestigious / sought-after thrift brands
     priority_brands = {
-        'Coach': 100, 'Michael Kors': 90, 'Brooks Brothers': 85, "Levi's": 80,
+        'Coach': 100, 'Michael Kors': 95, 'Brooks Brothers': 90, "Levi's": 85,
+        'Columbia Sportswear': 82, 'Carhartt': 80, 'Madewell': 78, 'Wrangler': 76,
         'Polo Ralph Lauren': 75, 'Supreme': 70, 'AllSaints': 65, 'Banana Republic': 60,
-        'Umbro': 55, 'J.Crew': 50, 'UNIQLO': 45, 'Kenneth Cole': 40, 'G-Star RAW': 35,
-        'Southpole': 30, 'Perry Ellis': 25, 'Vineyard Vines': 20
+        'Umbro': 55, 'Zara': 52, 'J.Crew': 50, 'UNIQLO': 45, 'Kenneth Cole': 40,
+        'Express': 38, 'G-Star RAW': 35, 'Southpole': 30, 'Perry Ellis': 25,
+        'Vineyard Vines': 20
     }
 
     sorted_brands = sorted(
