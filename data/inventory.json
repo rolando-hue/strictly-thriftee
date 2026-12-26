@@ -14,7 +14,7 @@
     "following": 82,
     "status": "Active today \u00b7 Fast Shipping",
     "bio": "Good style deserves a second life \u267b\ufe0f Curated finds, everyday staples & standout pieces. Never retail, always a sale!",
-    "lastSyncedAt": "2026-12-24T19:52:18.788683+00:00"
+    "lastSyncedAt": "2026-12-26T18:42:39.251687+00:00"
   },
   "items": [
     {
@@ -452,33 +452,6 @@
       "description": "EXPRESS High-Rise Pleated Plaid Bermuda Shorts \u2013 Size 10. Sourced by Strictly Thriftee. Available on Depop with Buyer Protection."
     },
     {
-      "id": "05b0",
-      "slug": "strictli_thriftee-carhartt-toddler-duck-canvas-hooded-05b0",
-      "title": "Carhartt Toddler Duck Canvas Hooded Active Jacket | 2T",
-      "brand": "Carhartt",
-      "price": 29.0,
-      "originalPrice": null,
-      "currency": "USD",
-      "size": "2 years (2T)",
-      "condition": "Like new condition",
-      "category": "designer-finds",
-      "categoryLabel": "Designer Finds",
-      "sold": false,
-      "url": "https://www.depop.com/products/strictli_thriftee-carhartt-toddler-duck-canvas-hooded-05b0/",
-      "image": "https://media-photos.depop.com/b1/312246951/5534915885_01a2a754fbdb47ffbc96cc889b20bb84/P0.jpg",
-      "images": [
-        "https://media-photos.depop.com/b1/312246951/5534915885_01a2a754fbdb47ffbc96cc889b20bb84/P0.jpg",
-        "https://media-photos.depop.com/b1/312246951/5534917498_2b02e3ae67594f3d80ec39ad2794b54b/P0.jpg",
-        "https://media-photos.depop.com/b1/312246951/5534915884_94d1ea0a352b4a6386441c380a417013/P0.jpg",
-        "https://media-photos.depop.com/b1/312246951/5534916655_e19412702b7c4b78b94256689fc0c6b5/P0.jpg",
-        "https://media-photos.depop.com/b1/312246951/5534916653_e2352b34efa3440bbcc157e8e849c605/P0.jpg",
-        "https://media-photos.depop.com/b1/312246951/5534916454_85d06c4ed2244823a70fba588bffcc4d/P0.jpg",
-        "https://media-photos.depop.com/b1/312246951/5534920996_f9a9b7db378a4d15a55ba4e011689d5b/P0.jpg"
-      ],
-      "thumbnail": "https://media-photos.depop.com/b1/312246951/5534915885_01a2a754fbdb47ffbc96cc889b20bb84/P0.jpg",
-      "description": "Carhartt Toddler Duck Canvas Hooded Active Jacket | 2T. Sourced by Strictly Thriftee. Available on Depop with Buyer Protection."
-    },
-    {
       "id": "ff50",
       "slug": "strictly_thriftez-coach-hudson-colorblock-pebbled-leather-ff50",
       "title": "Coach Hudson Colorblock Pebbled Leather Backpack C5413",
@@ -699,6 +672,33 @@
       ],
       "thumbnail": "https://media-photos.depop.com/b1/312246951/5301549624_aed8aebf4727445c886dbef94dd740dc/P0.jpg",
       "description": "Kenneth Cole Reaction Back the Hype Black Backpack \u2014 NWT. Sourced by Strictly Thriftee. Available on Depop with Buyer Protection."
+    },
+    {
+      "id": "05b0",
+      "slug": "strictli_thriftee-carhartt-toddler-duck-canvas-hooded-05b0",
+      "title": "Carhartt Toddler Duck Canvas Hooded Active Jacket | 2T",
+      "brand": "Carhartt",
+      "price": 29.0,
+      "originalPrice": null,
+      "currency": "USD",
+      "size": "2 years (2T)",
+      "condition": "Like new condition",
+      "category": "designer-finds",
+      "categoryLabel": "Designer Finds",
+      "sold": false,
+      "url": "https://www.depop.com/products/strictli_thriftee-carhartt-toddler-duck-canvas-hooded-05b0/",
+      "image": "https://media-photos.depop.com/b1/312246951/5534915885_01a2a754fbdb47ffbc96cc889b20bb84/P0.jpg",
+      "images": [
+        "https://media-photos.depop.com/b1/312246951/5534915885_01a2a754fbdb47ffbc96cc889b20bb84/P0.jpg",
+        "https://media-photos.depop.com/b1/312246951/5534917498_2b02e3ae67594f3d80ec39ad2794b54b/P0.jpg",
+        "https://media-photos.depop.com/b1/312246951/5534915884_94d1ea0a352b4a6386441c380a417013/P0.jpg",
+        "https://media-photos.depop.com/b1/312246951/5534916655_e19412702b7c4b78b94256689fc0c6b5/P0.jpg",
+        "https://media-photos.depop.com/b1/312246951/5534916653_e2352b34efa3440bbcc157e8e849c605/P0.jpg",
+        "https://media-photos.depop.com/b1/312246951/5534916454_85d06c4ed2244823a70fba588bffcc4d/P0.jpg",
+        "https://media-photos.depop.com/b1/312246951/5534920996_f9a9b7db378a4d15a55ba4e011689d5b/P0.jpg"
+      ],
+      "thumbnail": "https://media-photos.depop.com/b1/312246951/5534915885_01a2a754fbdb47ffbc96cc889b20bb84/P0.jpg",
+      "description": "Carhartt Toddler Duck Canvas Hooded Active Jacket | 2T. Sourced by Strictly Thriftee. Available on Depop with Buyer Protection."
     },
     {
       "id": "be27",
