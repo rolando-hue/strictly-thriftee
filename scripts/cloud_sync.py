@@ -138,19 +138,32 @@ def extract_listings_from_html(html: str) -> list:
             if re.search(r'\bSold\b', snippet, re.IGNORECASE) or 'aria-label="Sold"' in snippet or 'P8.jpg' in snippet:
                 is_sold = True
 
-        # Extract price snippet
+        # Extract price snippet (wider window + JSON fallback for Depop SSR markup)
         price = None
         orig_price = None
         if idx != -1:
-            snippet = html[max(0, idx - 200):min(len(html), idx + 800)]
+            snippet = html[max(0, idx - 300):min(len(html), idx + 2200)]
             prices_found = re.findall(r'\$\s*([0-9]+(?:\.[0-9]{2})?)', snippet)
             if prices_found:
                 try:
-                    price = float(prices_found[-1])
-                    if len(prices_found) > 1:
-                        orig_price = float(prices_found[0])
+                    # Depop renders current (discounted) price first and original price second on cards
+                    parsed = [float(p) for p in prices_found if float(p) > 0]
+                    if len(parsed) >= 2:
+                        price = min(parsed[0], parsed[1])
+                        orig_price = max(parsed[0], parsed[1])
+                    elif len(parsed) == 1:
+                        price = parsed[0]
                 except ValueError:
                     pass
+            if price is None:
+                json_price = re.search(r'"(?:priceAmount|discountedPriceAmount|amount)"\s*:\s*"?([0-9]+(?:\.[0-9]{1,2})?)"?', snippet)
+                if json_price:
+                    try:
+                        val = float(json_price.group(1))
+                        if val > 0:
+                            price = val
+                    except ValueError:
+                        pass
 
         # Extract main image (always upgrade to full-resolution P0.jpg)
         img_url = ""

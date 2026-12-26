@@ -2045,6 +2045,9 @@
       const ratingVal = (shop && shop.rating) ? String(shop.rating) : "5.0";
       const reviewCnt = (shop && shop.reviewCount) ? String(shop.reviewCount) : "6";
 
+      const pricedItems = items.filter(item => typeof item.price === 'number' && !Number.isNaN(item.price) && item.price > 0);
+      if (pricedItems.length === 0) return;
+
       const script = document.createElement('script');
       script.id = 'schema-products';
       script.type = 'application/ld+json';
@@ -2052,8 +2055,8 @@
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": "Strictly Thriftee Curated Drops",
-        "numberOfItems": items.length,
-        "itemListElement": items.slice(0, 50).map((item, idx) => {
+        "numberOfItems": pricedItems.length,
+        "itemListElement": pricedItems.slice(0, 50).map((item, idx) => {
           const rawTitle = (item.title || item.name || "Curated Vintage Garment").trim();
           const safeName = rawTitle.length > 100 ? rawTitle.slice(0, 97).trim() + "..." : rawTitle;
           return {
